@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dos secciones verticales</title>
+  <style>
+    /* Reset básico */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    /* Contenedor con dos columnas iguales */
+    .layout {
+      min-height: 100vh;               /* ocupa todo el alto de la ventana */
+      display: grid;
+      grid-template-columns: 2fr 1fr;  /* dos columnas iguales */
+    }
+
+    .seccion {
+      padding: 24px;
+      border: 1px solid #e5e7eb;
+      overflow: auto;                  /* scroll interno si el contenido crece */
+    }
+
+    .izquierda { background: #f9fafb; }
+    .derecha   { background: #ffffff; }
+
+    /* Responsive: apila en pantallas pequeñas */
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout" role="main">
+    <section class="seccion izquierda" aria-label="Sección izquierda">
+      <iframe src="https://lookerstudio.google.com/embed/reporting/a054d8ea-df42-4899-86a1-38be224f5f4f/page/r2tVF" frameborder="0" style="width: 100%; height: 100%; border: 0;" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </section>
+
+    <section class="seccion derecha" aria-label="Sección derecha">
+      <iframe src="https://forms.office.com/Pages/ResponsePage.aspx?id=64W6sVOiZ0Se6NT47U3zABDhT4JUM1JCqDVWEAS2YXBUQzhNUTAwS1YyRkRZWTEwUEVXNjFKNVZUUyQlQCN0PWcu&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="width: 100%; height: 100%; border: 0; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen> </iframe>
+    </section>
+  </main>
+</body>
+</html>
